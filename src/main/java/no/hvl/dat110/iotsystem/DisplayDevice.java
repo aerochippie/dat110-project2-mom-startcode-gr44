@@ -16,7 +16,19 @@ public class DisplayDevice {
 		// TODO - START
 				
 		// create a client object and use it to
-		
+		Client display = new Client("display", Common.BROKERHOST, Common.BROKERPORT);
+		display.connect();
+
+		display.createTopic(Common.TEMPTOPIC);
+		display.subscribe(Common.TEMPTOPIC);
+
+		for (int i=1;i<=COUNT;i++){
+			display.receive();
+		}
+
+		display.unsubscribe(Common.TEMPTOPIC);
+		display.disconnect();
+
 		// - connect to the broker - use "display" as the username
 		// - create the temperature topic on the broker
 		// - subscribe to the topic
@@ -27,8 +39,7 @@ public class DisplayDevice {
 		// TODO - END
 		
 		System.out.println("Display stopping ... ");
-		
-		throw new UnsupportedOperationException(TODO.method());
+
 		
 	}
 }
